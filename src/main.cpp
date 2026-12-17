@@ -132,7 +132,8 @@ class $modify(MenuLayerExt, MenuLayer) {
 			webListener->cancel();
 
 			auto err_code_to_ignore = std::error_code();
-			auto installed_size = std::filesystem::file_size(getMod()->getPackagePath(), err_code_to_ignore);
+			auto installed_size = std::filesystem::file_size(std::filesystem::path(getMod()->getPackagePath().string()), err_code_to_ignore);
+
 			auto actual_size = prog.downloadTotal();
 
 			if (installed_size == actual_size) return;
